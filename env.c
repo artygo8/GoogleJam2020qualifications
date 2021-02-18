@@ -1,0 +1,39 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   env.c                                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: pmaldagu <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2020/03/25 13:39:09 by pmaldagu          #+#    #+#             */
+/*   Updated: 2020/03/25 13:45:14 by pmaldagu         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../minishell.h"
+
+t_list	*ft_lstenv(char **envp)
+{
+	int		i;
+	t_list	*env;
+
+	i = 0;
+	env = ft_lstnew((void *)envp[i++]);
+	while (envp[i])
+		ft_lstadd_back(&env, ft_lstnew((void *)envp[i++]));
+	return (env);
+}
+
+int	ft_env(char **envp)
+{
+	int i;
+
+	i = 0;
+	while (envp[i])
+	{
+		write(1, envp[i], ft_strlen(envp[i]));
+		write(1, "\n", 1);
+		i++;
+	}
+	return (6);
+}
